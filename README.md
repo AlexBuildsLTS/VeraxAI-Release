@@ -1,4 +1,4 @@
-# ⚡ VeraxAI — Universal Hybrid Audio Intelligence & On-Device Neural Synthesis Engine
+# VeraxAI  — Universal Hybrid Audio Intelligence & On-Device Neural Synthesis Engine 🔊 🎶 
 
 [![Platform](https://img.shields.io/badge/Platform-Web%20(Vercel)%20%7C%20Android%20(APK)%20%7C%20iOS%20(App%20Store)-0A0D14.svg?style=flat-square&logo=expo&logoColor=00F0FF)](https://expo.dev)
 [![Framework](https://img.shields.io/badge/Framework-Expo%20SDK%2057%20%2B%20React%20Native%200.86.3-00F0FF.svg?style=flat-square&logo=react&logoColor=white)](https://reactnative.dev)
@@ -11,6 +11,18 @@
 [![Graphics](https://img.shields.io/badge/Graphics-React%20Native%20Skia%20%2B%20Reanimated%204-FF3366.svg?style=flat-square)](https://shopify.github.io/react-native-skia/)
 
 ---
+## Download & Install
+
+<div align="center">
+
+| Platform | Status | Get It |
+| :--- | :---: | :---: |
+| **Android (APK)** | [![Latest Release](https://img.shields.io/github/v/release/AlexBuildsLTS/VeraxAI-Release?style=flat-square&logo=android&logoColor=white&label=latest&color=10B981)](https://github.com/AlexBuildsLTS/VeraxAI-Release/releases/latest) | **[Download APK →](https://github.com/AlexBuildsLTS/VeraxAI-Release/releases/latest)** |
+| **Web App** | [![Web App](https://img.shields.io/badge/live-demo_ready-7C3AED?style=flat-square&logo=vercel&logoColor=white)](https://veraxai.vercel.app) | **[Open Web App →](https://veraxai.vercel.app)** |
+| **Google Play Store** | ![Google Play](https://img.shields.io/badge/status-in_preparation-D97706?style=flat-square&logo=googleplay&logoColor=white) | Coming soon |
+| **iOS (App Store / IPA)** | ![iOS](https://img.shields.io/badge/status-planned-475569?style=flat-square&logo=apple&logoColor=white) | TestFlight planned |
+
+</div>
 
 # VeraxAI
 
