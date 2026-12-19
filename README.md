@@ -1,16 +1,18 @@
-# VeraxAI  — Universal Hybrid Audio Intelligence & On-Device Neural Synthesis Engine 🔊 🎶 
+# VeraxAI
 
-[![Platform](https://img.shields.io/badge/Platform-Web%20(Vercel)%20%7C%20Android%20(APK)%20%7C%20iOS%20(App%20Store)-0A0D14.svg?style=flat-square&logo=expo&logoColor=00F0FF)](https://expo.dev)
-[![Framework](https://img.shields.io/badge/Framework-Expo%20SDK%2057%20%2B%20React%20Native%200.86.3-00F0FF.svg?style=flat-square&logo=react&logoColor=white)](https://reactnative.dev)
-[![React](https://img.shields.io/badge/React-19.2.3-61DAFB.svg?style=flat-square&logo=react)](https://react.dev)
-[![Package Manager](https://img.shields.io/badge/pnpm-9.x%2B-F69220.svg?style=flat-square&logo=pnpm&logoColor=white)](https://pnpm.io)
-[![Local ASR](https://img.shields.io/badge/Local%20ASR-Whisper%20Large%20v3%20Turbo%20(GGML)-10B981.svg?style=flat-square&logo=openai)](https://github.com/ggerganov/whisper.cpp)
-[![Local LLM](https://img.shields.io/badge/Local%20LLM-Google%20Gemma--4%20(E2B%20%7C%20E4B%20QAT%20%7C%20E4B%20Q4)-8A2BE2.svg?style=flat-square&logo=google)](https://ai.google.dev/gemma)
-[![License](https://img.shields.io/badge/Weights%20License-Apache%202.0%20(Commercial%20Free)-3B82F6.svg?style=flat-square)](https://www.apache.org/licenses/LICENSE-2.0)
-[![Cloud Engine](https://img.shields.io/badge/Cloud%20Fallback-Deepgram%20Nova--3%20%7C%20Groq%20%7C%20Gemini%203.1-FF007F.svg?style=flat-square)](https://deepgram.com)
-[![Graphics](https://img.shields.io/badge/Graphics-React%20Native%20Skia%20%2B%20Reanimated%204-FF3366.svg?style=flat-square)](https://shopify.github.io/react-native-skia/)
+[![Release](https://img.shields.io/github/v/release/AlexBuildsLTS/VeraxAI-Release?style=flat-square&logo=github&color=10B981&label=release)](https://github.com/AlexBuildsLTS/VeraxAI-Release/releases/latest)
+[![Platform](https://img.shields.io/badge/Platform-Web%20%7C%20Android%20(APK)%20%7C%20iOS%20(Planned)-110F1D?style=flat-square&logo=expo&logoColor=A78BFA)](https://veraxai.vercel.app)
+[![Framework](https://img.shields.io/badge/Expo%2057-React%20Native%200.86-7C3AED?style=flat-square&logo=react&logoColor=white)](https://reactnative.dev)
+[![Local LLM](https://img.shields.io/badge/Local%20LLM-Gemma--4%20(E2B%20%7C%20E4B)-8B5CF6?style=flat-square&logo=google&logoColor=white)](https://ai.google.dev/gemma)
+[![Local ASR](https://img.shields.io/badge/Local%20ASR-Whisper%20Large%20v3%20Turbo-10B981?style=flat-square&logo=openai&logoColor=white)](https://github.com/ggerganov/whisper.cpp)
+[![Cloud](https://img.shields.io/badge/Cloud-Deepgram%20Nova--3%20%7C%20Groq%20%7C%20Gemini%203.5%2F3.6-475569?style=flat-square)](https://deepgram.com)
+
+Cross-platform audio transcription, structured summarization, and chat workspace supporting both on-device (`llama.rn` / `whisper.rn`) and cloud inference.
+
+> **Source code:** Kept in a private repository. This repository hosts official releases, release notes, and issue tracking. A live walkthrough of the codebase is available upon request during interviews.
 
 ---
+
 ## Download & Install
 
 <div align="center">
@@ -24,190 +26,132 @@
 
 </div>
 
-# VeraxAI
+> **Try without an account:** Open https://veraxai.vercel.app and click **Live Demo** to explore three sample sessions, transcripts, chapter timelines, engine logs, and interactive chat with no sign-up required.
 
-Cross-platform audio transcription, structured summarization, and local/cloud chat workspace built with Expo, React Native, Supabase, `llama.rn`, and `whisper.rn`.
+### Install on Android
 
-- **Live Web App & Interactive Demo:** https://veraxai.vercel.app (click **Live Demo** or **Demo** to explore 3 seeded sessions and chat without signing in or touching a database)
-- **Android APK Releases:** https://github.com/AlexBuildsLTS/VeraxAI-Release/releases
-- **iOS (IPA):** Coming soon (TestFlight / App Store provisioning in progress)
+1. Open the [latest release](https://github.com/AlexBuildsLTS/VeraxAI-Release/releases/latest) on an Android device (Android 8.0 / API 26 or newer).
+2. Download the attached `.apk` file.
+3. Open it and allow installation from your browser or file manager if prompted.
+4. Launch **VeraxAI**, sign in (or choose **Live Demo**), and optionally download on-device models under **Models**.
 
 ---
 
 ## What It Does
 
-- Transcribes YouTube links and uploaded audio/video files (`MP3`, `WAV`, `M4A`, `AAC`, `FLAC`, `OGG`, `MP4`) using direct ISO-639-1 caption extraction or speech-to-text.
-- Produces structured JSON insights: summaries, timestamped chapters, key takeaways, conclusion, and SEO tags/keywords.
-- Exports sessions to `.txt`, `.md`, `.srt`, `.vtt`, and `.json`.
-- Runs a chat workspace with streaming Markdown rendering, system prompt presets, optional image analysis, and per-message engine badges (`On-Device`, `LAN Gateway`, or `Cloud`).
-- Supports Bring Your Own Key (BYOK) for Gemini, Groq, Deepgram, and RapidAPI, stored with a 4-digit PIN lock and optional device biometrics.
-- Ships an isolated, read-only Demo Mode on web and mobile with zero outbound Supabase requests.
-
----
-
-## Screenshots
-
-| View | Notes |
-| :--- | :--- |
-| **Landing Hero & Auth** | Two-stage scroll screen with the Obsidian Violet Acoustic Wavefield, Live Demo CTA, email/password auth, and Google OAuth account picker. |
-| **Dashboard & History** | URL/file ingestion controls, language and difficulty selection, and session archive. |
-| **Session Detail** | Verbatim transcript, timestamped chapters, takeaways, and multi-format export controls. |
-| **Chat Sandbox & Models** | Streaming Markdown chat, on-device GGUF/GGML downloads, RAM/KV calibration, and `:4891` LAN server settings. |
-
-<!--
-Drop captured screenshots into docs/screenshots/ and uncomment to render them inline:
-![Landing Hero](docs/screenshots/sign-in-hero.png)
-![Dashboard](docs/screenshots/dashboard.png)
-![Session Detail](docs/screenshots/session-detail.png)
-![Chat Sandbox](docs/screenshots/chat-sandbox.png)
--->
+- **Transcription & structured notes:** Turns YouTube links and uploaded audio/video files (`MP3`, `WAV`, `M4A`, `AAC`, `FLAC`, `OGG`, `MP4`) into verbatim transcripts, summaries, timestamped chapters, key takeaways, and SEO tags.
+- **Multi-format exports:** Exports sessions to `.txt`, `.md`, `.srt`, `.vtt`, and `.json`.
+- **Streaming Markdown chat:** Native React Native chat renderer (no WebView) with headings, lists, links, blockquotes, inline code, scrollable code blocks with copy, saved system prompts, optional image analysis, and per-message engine labels (`On-Device`, `LAN Gateway`, or `Cloud`).
+- **Bring Your Own Key (BYOK):** Optional personal API keys for Gemini, Groq, Deepgram, and RapidAPI, protected by a 4-digit PIN lock and optional device biometrics.
+- **No-login demo mode:** Runs strictly in memory with zero database writes so anyone can evaluate the workspace before creating an account.
 
 ---
 
 ## Hybrid Architecture
 
-VeraxAI runs on-device inference, LAN-bridged phone inference, and cloud pipelines from a single codebase.
+VeraxAI supports on-device inference, LAN-bridged phone inference, and cloud processing from a single codebase.
 
 ```mermaid
 flowchart LR
-    Client["Expo Client (Web / Android / iOS)"]
+    Client["VeraxAI Client (Web / Android / iOS)"]
     Client -->|"On-device (native)"| LocalASR["whisper.rn (Q5_1 / Q8_0)"]
     LocalASR --> LocalLLM["llama.rn (Gemma-4 GGUF · Vulkan / Metal)"]
     Client -->|"Laptop over Wi-Fi"| LAN["Phone LAN Server (:4891)"]
     LAN --> LocalLLM
-    Client -->|"Cloud pipeline"| Edge["Supabase Edge Function (process-video)"]
-    Edge --> Captions["YouTube Captions (strict ISO-639-1)"]
-    Edge --> STT["Deepgram Nova-3 / Groq Whisper-Large-v3-Turbo"]
+    Client -->|"Cloud pipeline"| Edge["Supabase Edge Function"]
+    Edge --> Captions["YouTube Captions (ISO-639-1 matched)"]
+    Edge --> STT["Deepgram Nova-3 / Groq Whisper"]
     Edge --> Gemini["Gemini Cascade (3.5-flash-lite -> 3.5-flash -> 3.6-flash)"]
     Edge --> DB["Supabase Postgres (RLS + Realtime)"]
 ```
 
 ### 1. On-Device Engine (Android & iOS)
 
-- **LLM (`llama.rn`, Vulkan on Android / Metal on iOS):**
-  - `gemma-4-E2B-it-UD-Q4_K_XL` (~3.0 GB, 4 GB min RAM)
-  - `gemma-4-E4B-it-qat-UD-Q2_K_XL` (~3.2 GB, 6 GB min RAM)
-  - `gemma-4-E4B-it-Q4_K_M` (~4.6 GB, 6 GB min RAM)
-- **Speech-to-Text (`whisper.rn`):**
-  - `whisper-large-v3-turbo-q5_1` (~574 MB, 3 GB min RAM)
-  - `whisper-large-v3-turbo-q8_0` (~874 MB, 4 GB min RAM)
-- **RAM Calibration:** `store/useLocalAIStore.ts` subtracts OS overhead (LMKD/Jetsam) and active model weights (including Whisper co-load) to cap the KV-cache context window safely before calling `initLlama`.
+Models run locally in device memory with automatic RAM and KV-cache calibration based on available OS headroom and active model co-loading:
 
-### 2. Phone-to-Laptop LAN Inference Server (`:4891`)
+| Configuration | Download Size | Minimum RAM |
+| :--- | :---: | :---: |
+| Cloud mode only | App binary only | Any Android 8.0+ |
+| Whisper Large v3 Turbo (`Q5_1`) | ~574 MB | 3 GB (4–6 GB alongside Gemma-4) |
+| Whisper Large v3 Turbo (`Q8_0`) | ~874 MB | 4 GB (8–12 GB alongside Gemma-4) |
+| Gemma-4 E2B (`Q4_K_XL`) | ~3.0 GB | 4 GB (6 GB recommended) |
+| Gemma-4 E4B QAT (`UD-Q2_K_XL`) | ~3.2 GB | 6 GB (8 GB recommended) |
+| Gemma-4 E4B (`Q4_K_M`) | ~4.6 GB | 6 GB (8 GB recommended) |
 
-When a `Gemma-4` model is loaded on Android/iOS, enabling **Models → Hardware → Local API Server → Allow LAN Exposure** binds `llama.rn`'s OpenAI-compatible HTTP endpoint to `0.0.0.0:4891` (with `expo-keep-awake` active).
+### 2. Phone-to-Laptop LAN Server (`:4891`)
+
+When a Gemma-4 model is loaded on Android, enabling **Models → Hardware → Local API Server → Allow LAN Exposure** binds an OpenAI-compatible HTTP endpoint to `0.0.0.0:4891` on your local Wi-Fi network:
 
 1. Connect the phone and laptop to the same trusted Wi-Fi network.
-2. Copy the phone's `http://<ip>:4891` endpoint from **Models → Hardware**.
-3. On the laptop web app, paste it into **Web Gateway API** (or choose the **Phone (4891)** preset) and click **Ping Local Gateway**.
-4. Open the **Chat Sandbox** — completions execute on the phone's hardware. Desktop runtimes (`LM Studio` on `:1234` and `Ollama` on `:11434`) use the same gateway field.
+2. Copy the `http://<ip>:4891` endpoint from **Models → Hardware** on your phone.
+3. On the laptop web app, paste it into **Web Gateway API** (or pick the **Phone (4891)** preset) and click **Ping Local Gateway**.
+4. Open the **Chat Sandbox** — completions run directly on your phone's hardware. Local desktop runtimes (`LM Studio` on `:1234` and `Ollama` on `:11434`) use the same gateway field.
 
-### 3. Cloud Pipeline (`supabase/functions/process-video`)
+### 3. Cloud Pipeline
 
-1. **Captions (`captions.ts`):** Normalizes the requested language to ISO-639-1 (`utils.ts`) and strictly matches `captionTracks`, preferring manual tracks over auto-generated `asr`. Never falls back to an unrelated language track.
-2. **Audio STT (`deepgram.ts`, `groq.ts`):** When captions are unavailable or do not match the requested language, resolves audio and routes to **Deepgram Nova-3** (with optional speaker diarization) or **Groq `whisper-large-v3-turbo`** using the normalized ISO-639-1 code (or `detect_language=true` for `auto`).
-3. **Structured Insights (`insights.ts`):** Generates deterministic JSON (`temperature: 0.0`) with an automatic model fallback cascade:
-   1. `gemini-3.5-flash-lite`
-   2. `gemini-3.5-flash`
-   3. `gemini-3.6-flash`
-4. **Auth & Persistence:** Supabase Postgres with Row-Level Security (RLS) on user tables, Realtime status updates, and Google OAuth configured with `prompt=select_account` on both web and native.
+- **Captions:** Normalizes the requested language to ISO-639-1 and strictly matches available tracks, preferring manual captions over auto-generated (`asr`) tracks.
+- **Speech-to-text fallback:** When captions are unavailable or do not match the requested language, routes audio to **Deepgram Nova-3** (with optional speaker diarization) or **Groq Whisper-Large-v3-Turbo** with the normalized ISO-639-1 language code.
+- **Structured insights:** Deterministic JSON synthesis (`temperature: 0.0`) with an automatic fallback cascade across `gemini-3.5-flash-lite`, `gemini-3.5-flash`, and `gemini-3.6-flash`.
+- **Auth & persistence:** Supabase Postgres with Row-Level Security (RLS), Realtime status updates, Google OAuth with account selection, and self-service account deletion.
 
 ---
 
 ## Tech Stack
 
-| Layer | Packages / Runtime |
+| Layer | Technologies |
 | :--- | :--- |
-| App & Routing | Expo `~57.0.34`, `expo-router` `~57.0.32`, React Native `0.86.3`, React `19.2.3`, TypeScript `6.0.3` |
-| Styling & Motion | NativeWind `4.2.5`, Tailwind CSS `3.4.19`, Reanimated `4.5.1` |
-| Background Rendering | `@shopify/react-native-skia` `2.6.2` (native SkSL shader); HTML5 `<canvas>` on web (no CanvasKit load) |
-| State & Data | Zustand `4.5.7`, TanStack Query `5.90.21`, `@supabase/supabase-js` `^2.103.0` |
-| On-Device Inference | `llama.rn` `^0.12.0-rc.9`, `whisper.rn` `^0.6.0` |
-| Backend | Supabase Postgres + Deno `2.x` Edge Functions |
-| Package Manager | `pnpm` `12.30.1` (Node `>= 20.0.0`) |
+| App & Routing | Expo 57, Expo Router, React Native 0.86, React 19, TypeScript |
+| Styling & Rendering | NativeWind, Reanimated 4, React Native Skia (native), HTML5 Canvas (web) |
+| State & Data | Zustand, TanStack Query, Supabase JS |
+| On-Device Inference | `llama.rn` (Vulkan / Metal), `whisper.rn` |
+| Backend | Supabase Postgres (RLS), Deno Edge Functions |
 
 ---
 
-## Local Setup
+## Screenshots
 
-### Prerequisites
+<!--
+Add screenshots to assets/screenshots/ (or docs/screenshots/) and uncomment:
+![Landing Hero](docs/screenshots/sign-in-hero.png)
+![Dashboard](docs/screenshots/dashboard.png)
+![Session Detail](docs/screenshots/session-detail.png)
+![Chat Sandbox](docs/screenshots/chat-sandbox.png)
+-->
 
-- Node.js `>= 20.0.0`
-- `pnpm` (`12.x`)
-- Deno `2.x` (for Edge Function typecheck and lint)
-- Android Studio / JDK (for local Android native builds)
-
-### Environment Variables
-
-Create `.env` in the repository root:
-
-```env
-EXPO_PUBLIC_SUPABASE_URL=https://your-project-ref.supabase.co
-EXPO_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
-
-# Optional overrides for local testing or vision chat fallback
-EXPO_PUBLIC_GEMINI_API_KEY=
-```
-
-### Install & Run
-
-```bash
-pnpm install
-
-# Start Metro dev server
-pnpm start
-
-# Platform shortcuts
-pnpm web
-pnpm android
-pnpm ios
-```
+| View | Summary |
+| :--- | :--- |
+| **Landing & Auth** | Overview, one-click Live Demo, email/password auth, Google account picker, and in-app Terms & Privacy. |
+| **Dashboard & History** | URL and file submission, language/depth options, and searchable session archive. |
+| **Session Detail** | Verbatim transcript, timestamped chapters, key takeaways, and multi-format export controls. |
+| **Chat & Models** | Streaming Markdown chat, on-device model downloads, RAM calibration, engine logs, and `:4891` LAN server controls. |
 
 ---
 
-## Verification
+## Support & Feedback
 
-```bash
-# TypeScript check + ESLint
-pnpm validate
+Found a bug or have a feature request?
 
-# Production static web export (outputs to dist/)
-pnpm build:web
-
-# Supabase Edge Function check and lint
-deno check --config supabase/functions/deno.json supabase/functions/process-video/index.ts
-deno lint --config supabase/functions/deno.json supabase/functions/process-video
-```
-
-Deploy the Edge Function after modifying `supabase/functions/process-video/`:
-
-```bash
-pnpm functions:deploy process-video
-```
-
----
-
-## Android APK Builds (EAS)
-
-The project uses EAS Build profiles defined in `eas.json` (`minSdkVersion: 26`, `largeHeap: true`):
-
-```bash
-# Standalone preview APK (local build)
-eas build --platform android --profile preview --local
-
-# Local release APK
-eas build --platform android --profile localRelease --local
-
-# Production Android App Bundle (Play Store)
-eas build --platform android --profile production
-```
-
-Native **iOS IPA** builds are not yet published; TestFlight and App Store provisioning are in preparation.
+- **Report a bug** → [Open an issue](https://github.com/AlexBuildsLTS/VeraxAI-Release/issues/new) (include the release version, device model, OS version, RAM, and steps to reproduce; for local-model issues, attach logs from **Models → LLM Logs**)
+- **Suggest a feature** → [Open an issue](https://github.com/AlexBuildsLTS/VeraxAI-Release/issues/new)
+- **Follow releases** → Star the repository to stay updated on new builds
 
 ---
 
 ## License
 
-- Application source code: proprietary unless otherwise stated in the repository.
-- On-device model weights (`Gemma-4`, `Whisper`) and native bindings (`llama.rn`, `whisper.rn`) remain subject to their respective upstream licenses.
+- **VeraxAI application:** All rights reserved. Application source code is proprietary and closed-source.
+- **Gemma-4 model weights:** Released under the [Apache 2.0 License](https://www.apache.org/licenses/LICENSE-2.0) (free to download, modify, self-host, and use commercially).
+- **Whisper & native runtimes:** Optional Whisper model weights and the `llama.rn` / `whisper.rn` bindings are licensed under their respective open-source licenses (including MIT).
 
+---
+
+<div align="center">
+
+<!-- Upload assets/icon.png to VeraxAI-Release and uncomment the line below: -->
+<!-- <img src="https://raw.githubusercontent.com/AlexBuildsLTS/VeraxAI-Release/main/assets/icon.png" width="48" alt="VeraxAI" /> -->
+
+**VeraxAI** — Audio to transcripts, structured notes, and chat, on-device or in the cloud.
+
+<sub>© 2026 VeraxAI (`v1.1.0` · `Build 2`). All rights reserved. Made in Sweden 🇸🇪 · Terms & Privacy available in-app · Account deletion via Settings → Security</sub>
+
+</div>
