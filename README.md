@@ -4,10 +4,10 @@
 [![Platform](https://img.shields.io/badge/Platform-Web%20%7C%20Android%20(APK)%20%7C%20iOS%20(Planned)-110F1D?style=flat-square&logo=expo&logoColor=A78BFA)](https://veraxai.vercel.app)
 [![Framework](https://img.shields.io/badge/Expo%2057-React%20Native%200.86-7C3AED?style=flat-square&logo=react&logoColor=white)](https://reactnative.dev)
 [![Local LLM](https://img.shields.io/badge/Local%20LLM-Gemma--4%20(E2B%20%7C%20E4B)-8B5CF6?style=flat-square&logo=google&logoColor=white)](https://ai.google.dev/gemma)
-[![Local ASR](https://img.shields.io/badge/Local%20ASR-Whisper%20Large%20v3%20Turbo-10B981?style=flat-square&logo=openai&logoColor=white)](https://github.com/ggerganov/whisper.cpp)
-[![Cloud](https://img.shields.io/badge/Cloud-Deepgram%20Nova--3%20%7C%20Groq%20%7C%20Gemini%203.5%2F3.6-475569?style=flat-square)](https://deepgram.com)
+[![Local ASR](https://img.shields.io/badge/Local%20ASR-Native%20WAV%20Extractor%20%2B%20Whisper%20v3%20Turbo-10B981?style=flat-square&logo=openai&logoColor=white)](https://github.com/ggerganov/whisper.cpp)
+[![Cloud](https://img.shields.io/badge/Cloud-Deepgram%20Nova--3%20%7C%20Groq%20%7C%20Gemini%203.8%2F3.6%2F3.5-475569?style=flat-square)](https://deepgram.com)
 
-Cross-platform audio transcription, structured summarization, and chat workspace supporting both on-device (`llama.rn` / `whisper.rn`) and cloud inference.
+Cross-platform audio transcription, structured summarization, and chat workspace supporting both on-device (`verax-audio-extractor` / `whisper.rn` / `llama.rn`) and cloud inference.
 
 > **Source code:** Kept in a private repository. This repository hosts official releases, release notes, and issue tracking. A live walkthrough of the codebase is available upon request during interviews.
 
@@ -26,12 +26,12 @@ Cross-platform audio transcription, structured summarization, and chat workspace
 
 </div>
 
-> **Try without an account:** Open https://veraxai.vercel.app and click **Live Demo** to explore three sample sessions, transcripts, chapter timelines, engine logs, and interactive chat with no sign-up required.
+> **Try it live without an account:** Open https://veraxai.vercel.app and click **Live Demo** to run live guest transcriptions (up to 500 MB / 2 cloud runs per 24h via anonymous Supabase sessions) or explore three pre-processed sessions, transcripts, chapters, architecture simulator, and interactive chat immediately.
 
 ### Install on Android
 
-1. Open the [latest release](https://github.com/AlexBuildsLTS/VeraxAI-Release/releases/latest) on an Android device (Android 8.0 / API 26 or newer).
-2. Download the attached `.apk` file.
+1. Open the [latest release](https://github.com/AlexBuildsLTS/VeraxAI-Release/releases/latest) on an Android device (Android 8.0 / API 26 through Android 17 / API 37).
+2. Download the attached `VeraxAI-v1.3.0.apk` file.
 3. Open it and allow installation from your browser or file manager if prompted.
 4. Launch **VeraxAI**, sign in (or choose **Live Demo**), and optionally download on-device models under **Models**.
 
@@ -39,35 +39,40 @@ Cross-platform audio transcription, structured summarization, and chat workspace
 
 ## What It Does
 
-- **Transcription & structured notes:** Turns YouTube links and uploaded audio/video files (`MP3`, `WAV`, `M4A`, `AAC`, `FLAC`, `OGG`, `MP4`) into verbatim transcripts, summaries, timestamped chapters, key takeaways, and SEO tags.
+- **Multi-format transcription & structured notes:** Turns YouTube links and uploaded audio (`MP3`, `WAV`, `M4A`, `AAC`, `FLAC`, `OGG`, `OPUS`, `WEBM`) or video (`MP4`, `MOV`, `MKV`, `AVI`, `M4V`, `3GP`) files into verbatim transcripts, summaries, timestamped chapters, key takeaways, and SEO tags—offline on Android/iOS or in the cloud up to 500 MB.
+- **Truthful engine & confidence telemetry:** Persists exact extraction providers (`Deepgram Nova-3`, `Groq Whisper v3 Turbo`, `YouTube Captions`, `Gemini Native Audio`, `On-Device Whisper`) and displays calibrated ASR confidence percentages only when measured, switching to truthful Source Type labels when a path does not emit probabilities.
 - **Multi-format exports:** Exports sessions to `.txt`, `.md`, `.srt`, `.vtt`, and `.json`.
-- **Streaming Markdown chat:** Native React Native chat renderer (no WebView) with headings, lists, links, blockquotes, inline code, scrollable code blocks with copy, saved system prompts, optional image analysis, and per-message engine labels (`On-Device`, `LAN Gateway`, or `Cloud`).
+- **Streaming Markdown chat & optional saved threads:** Native React Native chat renderer (no WebView) with headings, lists, links, blockquotes, inline code, scrollable code blocks with copy, saved system prompts, optional local-only saved chat threads (up to 25 threads on-device, zero cloud writes), optional image analysis, and per-message engine labels (`On-Device`, `LAN Gateway`, or `Cloud`).
+- **Zero-app Wi-Fi LAN chat (`:4891`):** Turn a phone running Gemma-4 into an embedded HTTP/1.1 OpenAI-compatible LAN server with a built-in browser chat UI accessible from Safari or Chrome on any device on the same Wi-Fi.
 - **Bring Your Own Key (BYOK):** Optional personal API keys for Gemini, Groq, Deepgram, and RapidAPI, protected by a 4-digit PIN lock and optional device biometrics.
-- **No-login demo mode:** Runs strictly in memory with zero database writes so anyone can evaluate the workspace before creating an account.
+- **Live working demo & architecture simulator:** Evaluate live guest transcription, three showcase sessions, and an interactive pipeline routing simulator directly from the landing page without creating an account.
 
 ---
 
 ## Hybrid Architecture
 
-VeraxAI supports on-device inference, LAN-bridged phone inference, and cloud processing from a single codebase.
+VeraxAI supports native on-device extraction and inference, LAN-bridged phone inference, and hardened cloud failover from a single codebase.
 
 ```mermaid
 flowchart LR
     Client["VeraxAI Client (Web / Android / iOS)"]
-    Client -->|"On-device (native)"| LocalASR["whisper.rn (Q5_1 / Q8_0)"]
+    Client -->|"On-device media (APK/iOS)"| Extractor["verax-audio-extractor (Kotlin MediaCodec / Swift AVAssetReader -> 16 kHz WAV)"]
+    Extractor --> LocalASR["whisper.rn (Q5_1 / Q8_0)"]
     LocalASR --> LocalLLM["llama.rn (Gemma-4 GGUF · Vulkan / Metal)"]
-    Client -->|"Laptop over Wi-Fi"| LAN["Phone LAN Server (:4891)"]
+    Browser["Any Wi-Fi Browser / OpenAI Client"] -->|"HTTP/1.1 + SSE (:4891)"| LAN["Embedded Phone LAN Server (react-native-tcp-socket)"]
     LAN --> LocalLLM
-    Client -->|"Cloud pipeline"| Edge["Supabase Edge Function"]
+    Client -->|"Cloud pipeline (<= 500 MB signed URL)"| Edge["Supabase Edge Function (125s deadline · 50+ key pool)"]
     Edge --> Captions["YouTube Captions (ISO-639-1 matched)"]
-    Edge --> STT["Deepgram Nova-3 / Groq Whisper"]
-    Edge --> Gemini["Gemini Cascade (3.5-flash-lite -> 3.5-flash -> 3.6-flash)"]
+    Edge --> STT["Deepgram Nova-3 / Groq Whisper v3 Turbo"]
+    Edge --> Gemini["Gemini Cascade (3.8-flash -> 3.6-flash -> 3.5-flash-lite -> 3.5-flash)"]
     Edge --> DB["Supabase Postgres (RLS + Realtime)"]
 ```
 
 ### 1. On-Device Engine (Android & iOS)
 
-Models run locally in device memory with automatic RAM and KV-cache calibration based on available OS headroom and active model co-loading:
+VeraxAI ships a custom local Expo Module (`verax-audio-extractor`) written in Kotlin (`MediaExtractor` + `MediaCodec` + phase-continuous resampling) and Swift (`AVAssetReader` + `AVAssetReaderAudioMixOutput`) that converts `.mp4`, `.m4a`, `.mp3`, `.aac`, `.mov`, `.mkv`, `.ogg`, `.flac`, and `.webm` files locally into 16 kHz mono 16-bit PCM `.wav` for offline `whisper.rn` transcription, while keeping a zero-copy fast path for existing `.wav` recordings (`100–200 MB+` supported) and cleaning up temporary buffers automatically.
+
+`llama.rn` runs Gemma-4 GGUF models with continuous physics-driven RAM and KV-cache calibration (`q8_0` / `q4_0` / `f16`, scaling from 4 GB phones up to `128,000` context tokens on 16–24 GB hardware), bi-directional coupled `Prefill` / `Max Decode` controls with direct numeric input, hierarchical Map-Reduce chunked synthesis for multi-hour recordings, sequential Gemma/Whisper RAM handoff on large files, live `whisper.rn` progress + `llama.rn` prefill/decode `tok/s` telemetry, and cold-boot RAM reconciliation.
 
 | Configuration | Download Size | Minimum RAM |
 | :--- | :---: | :---: |
@@ -78,21 +83,19 @@ Models run locally in device memory with automatic RAM and KV-cache calibration 
 | Gemma-4 E4B QAT (`UD-Q2_K_XL`) | ~3.2 GB | 6 GB (8 GB recommended) |
 | Gemma-4 E4B (`Q4_K_M`) | ~4.6 GB | 6 GB (8 GB recommended) |
 
-### 2. Phone-to-Laptop LAN Server (`:4891`)
+### 2. Embedded Native HTTP/1.1 LAN Server & Zero-App Browser Chat (`:4891`)
 
-When a Gemma-4 model is loaded on Android, enabling **Models → Hardware → Local API Server → Allow LAN Exposure** binds an OpenAI-compatible HTTP endpoint to `0.0.0.0:4891` on your local Wi-Fi network:
+When a Gemma-4 model is loaded on Android or iOS, enabling **Models → Hardware → Local API Server → Allow LAN Exposure** starts a native TCP HTTP/1.1 server (`react-native-tcp-socket`) bound to `0.0.0.0:4891` (with serialized lifecycle management, automatic 10-port failover if `:4891` is occupied, single-flight C++ mutex protection, mid-stream abort cancellation, and byte-accurate UTF-8 / chunked SSE framing):
 
-1. Connect the phone and laptop to the same trusted Wi-Fi network.
-2. Copy the `http://<ip>:4891` endpoint from **Models → Hardware** on your phone.
-3. On the laptop web app, paste it into **Web Gateway API** (or pick the **Phone (4891)** preset) and click **Ping Local Gateway**.
-4. Open the **Chat Sandbox** — completions run directly on your phone's hardware. Local desktop runtimes (`LM Studio` on `:1234` and `Ollama` on `:11434`) use the same gateway field.
+- **Zero-app Wi-Fi browser chat (`GET /`):** Open `http://<phone-ip>:4891` directly in Safari or Chrome on any phone or laptop on the same Wi-Fi to use the built-in Obsidian Violet streaming Markdown chat interface—same-origin over HTTP with zero app install, zero Mixed Content blocks, and zero CORS issues.
+- **OpenAI-compatible API & VeraxAI gateway:** Exposes `GET /health`, `GET /v1/models`, and `POST /v1/chat/completions` (`stream: true` chunked SSE and `stream: false` JSON) for another VeraxAI client, `curl`, or any OpenAI-compatible tool. Local desktop runtimes (`LM Studio` on `:1234` and `Ollama` on `:11434`) use the same Web Gateway field.
 
 ### 3. Cloud Pipeline
 
-- **Captions:** Normalizes the requested language to ISO-639-1 and strictly matches available tracks, preferring manual captions over auto-generated (`asr`) tracks.
-- **Speech-to-text fallback:** When captions are unavailable or do not match the requested language, routes audio to **Deepgram Nova-3** (with optional speaker diarization) or **Groq Whisper-Large-v3-Turbo** with the normalized ISO-639-1 language code.
-- **Structured insights:** Deterministic JSON synthesis (`temperature: 0.0`) with an automatic fallback cascade across `gemini-3.5-flash-lite`, `gemini-3.5-flash`, and `gemini-3.6-flash`.
-- **Auth & persistence:** Supabase Postgres with Row-Level Security (RLS), Realtime status updates, Google OAuth with account selection, and self-service account deletion.
+- **Anti-504 deadline & 50+ provider key pool:** Enforces a strict 125-second wall-clock budget below Supabase's 150-second gateway limit with per-key 429 cooldowns across `BYOK`, environment keys, and database fallback keys for Gemini, Deepgram, Groq, and RapidAPI.
+- **Captions & audio rescue:** Uses direct residential-IP YouTube caption extraction on native builds, normalizes the requested language to ISO-639-1 across watch-page, Innertube, and RapidAPI lookups (preferring manual captions over auto-generated tracks), and falls back to direct Gemini native YouTube transcription when proxy hosts fail.
+- **Speech-to-text & 500 MB streaming uploads:** Routes audio to **Deepgram Nova-3** (with optional speaker diarization and utterance confidence) or **Groq Whisper-Large-v3-Turbo** (`verbose_json` segment confidence). Cloud uploads support up to 500 MB per file across both signed-in accounts and Live Demo, streaming files above 24 MB straight from Supabase Storage to Deepgram Nova-3 via signed URL with zero Edge Function RAM buffering.
+- **Structured insights & auth:** Deterministic JSON synthesis (`temperature: 0.0`) across `gemini-3.8-flash` → `gemini-3.6-flash` → `gemini-3.5-flash-lite` → `gemini-3.5-flash`, backed by Supabase Postgres Row-Level Security (RLS), Realtime updates, anonymous Live Demo guest sessions, Google OAuth with account selection, and self-service account deletion.
 
 ---
 
@@ -103,7 +106,9 @@ When a Gemma-4 model is loaded on Android, enabling **Models → Hardware → Lo
 | App & Routing | Expo 57, Expo Router, React Native 0.86, React 19, TypeScript |
 | Styling & Rendering | NativeWind, Reanimated 4, React Native Skia (native), HTML5 Canvas (web) |
 | State & Data | Zustand, TanStack Query, Supabase JS |
+| Native Media Extraction | `verax-audio-extractor` (Kotlin `MediaCodec` / Swift `AVAssetReader` → 16 kHz PCM WAV) |
 | On-Device Inference | `llama.rn` (Vulkan / Metal), `whisper.rn` |
+| Local Networking | `react-native-tcp-socket` (embedded HTTP/1.1 + SSE LAN server) |
 | Backend | Supabase Postgres (RLS), Deno Edge Functions |
 
 ---
@@ -120,10 +125,10 @@ Add screenshots to assets/screenshots/ (or docs/screenshots/) and uncomment:
 
 | View | Summary |
 | :--- | :--- |
-| **Landing & Auth** | Overview, one-click Live Demo, email/password auth, Google account picker, and in-app Terms & Privacy. |
-| **Dashboard & History** | URL and file submission, language/depth options, and searchable session archive. |
-| **Session Detail** | Verbatim transcript, timestamped chapters, key takeaways, and multi-format export controls. |
-| **Chat & Models** | Streaming Markdown chat, on-device model downloads, RAM calibration, engine logs, and `:4891` LAN server controls. |
+| **Landing, Auth & Architecture** | Overview, one-click Live Demo, email/password auth, Google account picker, in-app Terms & Privacy, and Stage 3 interactive pipeline simulator. |
+| **Dashboard & History** | URL and file submission (up to 500 MB cloud / offline multi-format native), language/depth options, and searchable session archive. |
+| **Session Detail** | Verbatim transcript, exact engine & measured confidence/source-type telemetry, timestamped chapters, key takeaways, and multi-format export controls. |
+| **Chat & Models** | Streaming Markdown chat with opt-in local saved threads, on-device model downloads, continuous RAM calibration, engine `tok/s` logs, and `:4891` LAN server + browser chat controls. |
 
 ---
 
@@ -152,6 +157,6 @@ Found a bug or have a feature request?
 
 **VeraxAI** — Audio to transcripts, structured notes, and chat, on-device or in the cloud.
 
-<sub>© 2026 VeraxAI (`v1.1.0` · `Build 2`). All rights reserved. Made in Sweden 🇸🇪 · Terms & Privacy available in-app · Account deletion via Settings → Security</sub>
+<sub>© 2026 VeraxAI (`v1.3.0`). All rights reserved. Made in Sweden 🇸🇪 · Terms & Privacy available in-app · Account deletion via Settings → Security</sub>
 
 </div>
